@@ -1,0 +1,10 @@
+19:56:45 **** Build of configuration Debug for project lwip_collect_results_system ****
+make all 
+Generating bif file for the system project
+generate_system_bif.bat 58470 C:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/zcu106_s12.xpfm standalone_domain C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_collect_results_system/Debug/system.bif
+sdcard_gen --xpfm C:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/zcu106_s12.xpfm --sys_config zcu106_s12 --bif C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_collect_results_system/Debug/system.bif --bitstream C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_collect_results/_ide/bitstream/s12_512_bilin_int8_v3.bit --elf C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_collect_results/Debug/lwip_collect_results.elf,psu_cortexa53_0
+creating BOOT.BIN using C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_collect_results/_ide/bitstream/s12_512_bilin_int8_v3.bit
+Running F:/PLD/Xilinx/Vitis/2022.2/bin/bootgen -arch zynqmp -image C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_collect_results_system/Debug/sd_card_temp/boot.bif -w -o i BOOT.BIN
+
+19:57:10 Build Finished (took 24s.625ms)
+

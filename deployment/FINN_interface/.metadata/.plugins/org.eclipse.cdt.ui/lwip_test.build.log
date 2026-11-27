@@ -1,0 +1,24 @@
+17:03:09 **** Incremental Build of configuration Debug for project lwip_test ****
+make all 
+'Building file: ../src/run.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/run.o" -IC:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/sw/zcu106_s12/standalone_domain/bspinclude/include -MMD -MP -MF"src/run.d" -MT"src/run.o" -o "src/run.o" "../src/run.c"
+../src/run.c:750:13: warning: 'reset_conn' defined but not used [-Wunused-function]
+  750 | static void reset_conn(struct tcp_pcb *tpcb, conn_ctx_t *ctx, int abort)
+      |             ^~~~~~~~~~
+'Finished building: ../src/run.c'
+' '
+'Building target: lwip_test.elf'
+'Invoking: ARM v8 gcc linker'
+aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LC:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/sw/zcu106_s12/standalone_domain/bsplib/lib -o "lwip_test.elf"  ./src/i2c_access.o ./src/iic_phyreset.o ./src/main.o ./src/platform.o ./src/platform_mb.o ./src/platform_ppc.o ./src/platform_zynq.o ./src/platform_zynqmp.o ./src/run.o ./src/sfp.o ./src/si5324.o ./src/sys_time.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxil,-llwip4,-lgcc,-lc,--end-group -Wl,--start-group,-lxiltimer,-lxil,-lgcc,-lc,--end-group
+'Finished building target: lwip_test.elf'
+' '
+'Invoking: ARM v8 Print Size'
+aarch64-none-elf-size lwip_test.elf  |tee "lwip_test.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+ 115307	   7688	6443405	6566400	 643200	lwip_test.elf
+'Finished building: lwip_test.elf.size'
+' '
+
+17:03:11 Build Finished (took 2s.223ms)
+

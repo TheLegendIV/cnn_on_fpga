@@ -1,0 +1,10 @@
+2026-10-13T15:10:17.69449900255-15:10:17 **** Build of configuration Debug for project lwip_stream_system ****
+000-make all 
+000-Generating bif file for the system project
+000-generate_system_bif.bat 53769 C:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/zcu106_s12.xpfm standalone_domain C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_stream_system/Debug/system.bif
+000-sdcard_gen --xpfm C:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/zcu106_s12.xpfm --sys_config zcu106_s12 --bif C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_stream_system/Debug/system.bif --bitstream C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_stream/_ide/bitstream/s12_512_bilin_mixed68.bit --elf C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_stream/Debug/lwip_stream.elf,psu_cortexa53_0
+000-ELF does not exist: C:/DEV/repos/LightM-UNet/deployment/FINN_interface/lwip_stream/Debug/lwip_stream.elf
+000/lwip_stream_system/Debug0-1-1make: *** [makefile:37: package] Error 12-make: *** [makefile:37: package] Error 1
+00255-
+15:10:26 Build Finished (took 8s.507ms)
+

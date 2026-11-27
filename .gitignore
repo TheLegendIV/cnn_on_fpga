@@ -1,3 +1,7 @@
+# Ignore loose files at the FINN interface workspace root while allowing subdirectories.
+deployment/FINN_interface/*
+!deployment/FINN_interface/*/
+
 __pycache__/
 *.pyc
 *.egg-info/
@@ -70,8 +74,6 @@ data/nnUNet_results/**/progress.png
 **/archive/
 
 FINN
-
-deployment/FINN_interface/*
 
 !**/run.c*
 !**/main.c*

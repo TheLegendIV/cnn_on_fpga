@@ -1,0 +1,17 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "lint-assist-server": {
+      "type": "remote",
+      "url": "http://0.0.0.0:30000/mcp",
+      "headers": {},
+      "enabled": true
+    },
+    "questa-developer-headless-server": {
+      "type": "remote",
+      "url": "http://127.0.0.1:65390/mcp",
+      "headers": {},
+      "enabled": true
+    }
+  }
+}

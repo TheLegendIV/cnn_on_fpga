@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="scw_hwspec_file_selection" value="C:\DEV\repos\LightM-UNet\deployment\xsa"/>
+	<item key="scw_hwspec" value="C:\DEV\repos\LightM-UNet\deployment"/>
+	<item key="debug_files_selection" value="C:\DEV\repos\LightM-UNet\deployment\FINN_interface\zcu106_s12\hw"/>
+</section>

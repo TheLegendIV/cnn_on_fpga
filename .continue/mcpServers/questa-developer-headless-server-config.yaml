@@ -1,0 +1,7 @@
+name: questa-developer-headless-server-Config
+version: 1.0.0
+schema: v1
+mcpServers:
+    - name: questa-developer-headless-server-MCP-Server
+      type: streamable-http
+      url: http://127.0.0.1:65390/mcp

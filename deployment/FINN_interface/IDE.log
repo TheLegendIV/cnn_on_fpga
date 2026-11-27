@@ -3965,3 +3965,4 @@ con
 ----------------End of Script----------------
 
 17:27:16 INFO  : Launch script is exported to file 'C:\DEV\repos\LightM-UNet\deployment\FINN_interface\lwip_collect_results_system\_ide\scripts\debugger_lwip_collect_results-default.tcl'
+16:52:57 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\DEV\repos\LightM-UNet\deployment\FINN_interface\temp_xsdb_launch_script.tcl

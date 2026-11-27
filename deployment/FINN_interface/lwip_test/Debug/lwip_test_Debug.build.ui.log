@@ -1,0 +1,24 @@
+2026-10-16T17:03:09.587604600255-17:03:09 **** Incremental Build of configuration Debug for project lwip_test ****
+000-make all 
+000-'Building file: ../src/run.c'
+000-'Invoking: ARM v8 gcc compiler'
+000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/run.o" -IC:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/sw/zcu106_s12/standalone_domain/bspinclude/include -MMD -MP -MF"src/run.d" -MT"src/run.o" -o "src/run.o" "../src/run.c"
+000/lwip_test/src/run.c750-1-1'reset_conn' defined but not used [-Wunused-function]1reset_conn../src/run.c:750:13: warning: 'reset_conn' defined but not used [-Wunused-function]
+000-  750 | static void reset_conn(struct tcp_pcb *tpcb, conn_ctx_t *ctx, int abort)
+000-      |             ^~~~~~~~~~
+000-'Finished building: ../src/run.c'
+000-' '
+000-'Building target: lwip_test.elf'
+000-'Invoking: ARM v8 gcc linker'
+000-aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LC:/DEV/repos/LightM-UNet/deployment/FINN_interface/zcu106_s12/export/zcu106_s12/sw/zcu106_s12/standalone_domain/bsplib/lib -o "lwip_test.elf"  ./src/i2c_access.o ./src/iic_phyreset.o ./src/main.o ./src/platform.o ./src/platform_mb.o ./src/platform_ppc.o ./src/platform_zynq.o ./src/platform_zynqmp.o ./src/run.o ./src/sfp.o ./src/si5324.o ./src/sys_time.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxil,-llwip4,-lgcc,-lc,--end-group -Wl,--start-group,-lxiltimer,-lxil,-lgcc,-lc,--end-group
+000-'Finished building target: lwip_test.elf'
+000-' '
+000-'Invoking: ARM v8 Print Size'
+000-aarch64-none-elf-size lwip_test.elf  |tee "lwip_test.elf.size"
+000-   text	   data	    bss	    dec	    hex	filename
+000- 115307	   7688	6443405	6566400	 643200	lwip_test.elf
+000-'Finished building: lwip_test.elf.size'
+000-' '
+00255-
+17:03:11 Build Finished (took 2s.223ms)
+
