@@ -73,6 +73,19 @@ data/nnUNet_results/**/progress.png
 # experiment files, kept locally but never worth pushing).
 **/archive/
 
+# Exception: the ARCADE dataset-preparation scripts (archive/dataset-prep/) are tracked --
+# reproduce_flow.ipynb Section 2 calls prepare_arcade_multiclass.py from here. Parent dirs
+# must be re-included step by step, then everything in dataset-prep ignored again except
+# an explicit allow-list (so the 477 MB raw ARCADE/ download, previews, analysis/ and
+# __pycache__ stay local).
+!/archive/
+/archive/*
+!/archive/dataset-prep/
+/archive/dataset-prep/*
+!/archive/dataset-prep/*.py
+!/archive/dataset-prep/README_507_refinement.md
+!/archive/dataset-prep/build_dataset.ipynb
+
 FINN
 
 !**/run.c*
