@@ -1,0 +1,64 @@
+{
+  "image": "F:\\DEV\\FINN-Replay\\repo\\data\\nnUNet_raw\\Dataset509_ARCADE_1x1_4c\\imagesTs\\test_279_p0000_0000.png",
+  "reference": "F:\\DEV\\FINN-Replay\\repo\\data\\nnUNet_raw\\Dataset509_ARCADE_1x1_4c\\labelsTs\\test_279_p0000.png",
+  "checkpoint": "F:\\DEV\\FINN-Replay\\repo\\data\\nnUNet_results\\Dataset509_ARCADE_1x1_4c\\nnUNetTrainerENet_12_dense_relu_warmstart150ep__nnUNetPlans__2d\\fold_0\\checkpoint_best.pth",
+  "checkpoint_sha256": "66ff9901ea5fd8a4b61956385b12850d3279d0e9e91f8358c71de3611b7f022d",
+  "torch": "2.14.0+cpu",
+  "input_shape": [
+    1,
+    1,
+    512,
+    512
+  ],
+  "scores_shape": [
+    1,
+    5,
+    512,
+    512
+  ],
+  "prediction_shape": [
+    512,
+    512
+  ],
+  "forward_seconds": 0.06882529996801168,
+  "any_vessel_dice": 0.8142521649784183,
+  "pixels_compared_between_runs": 262144,
+  "different_pixels_between_runs": 0,
+  "classes": [
+    {
+      "id": 0,
+      "name": "background",
+      "reference_pixels": 247197,
+      "predicted_pixels": 249839,
+      "dice": 0.9898156270370558
+    },
+    {
+      "id": 1,
+      "name": "LAD",
+      "reference_pixels": 10313,
+      "predicted_pixels": 10532,
+      "dice": 0.6842887982726389
+    },
+    {
+      "id": 2,
+      "name": "RCA",
+      "reference_pixels": 0,
+      "predicted_pixels": 0,
+      "dice": 1.0
+    },
+    {
+      "id": 3,
+      "name": "LCX",
+      "reference_pixels": 2179,
+      "predicted_pixels": 4,
+      "dice": 0.0
+    },
+    {
+      "id": 4,
+      "name": "left main",
+      "reference_pixels": 2455,
+      "predicted_pixels": 1769,
+      "dice": 0.8214962121192673
+    }
+  ]
+}
