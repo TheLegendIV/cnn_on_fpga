@@ -25,6 +25,7 @@ sys.path.insert(0, "/home/thelegendiv/finn/notebooks/enet")
 _parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 _parser.add_argument("model_name", help="onnx basename in notebooks/enet/ (without .onnx)")
 _parser.add_argument("--tag", required=True, help="output dir prefix, e.g. S12_dense_nearest_upsample_512_hwsweep_wm_dsr_off")
+_parser.add_argument("--output-dir", help="explicit preamble output directory")
 _parser.add_argument(
     "--no-argmax", dest="argmax", action="store_false",
     help="skip the per-pixel top-1 in-PL argmax (step_insert_argmax_output/LabelSelect) and keep "
@@ -97,7 +98,7 @@ install_relaxed_stage_boundaries()
 
 def main():
     model_file = os.path.join(base.ENET_DIR, f"{_args.model_name}.onnx")
-    output_dir = os.path.join(
+    output_dir = _args.output_dir or os.path.join(
         base.ENET_DIR, "finn_deployment_outputs",
         f"{_args.tag}_preamble_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
     )

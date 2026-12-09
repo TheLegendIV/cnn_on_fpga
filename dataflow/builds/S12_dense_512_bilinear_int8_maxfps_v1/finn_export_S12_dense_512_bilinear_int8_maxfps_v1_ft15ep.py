@@ -83,6 +83,7 @@ def main() -> None:
     parser.add_argument("--in-channels", type=int, default=1)
     parser.add_argument("--out-channels", type=int, default=5)
     parser.add_argument("--preprocessed-dir", default=str(DEFAULT_PREPROCESSED_DIR))
+    parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--check-keys", action="store_true", help="only compare checkpoint vs model keys/shapes, then exit")
     parser.add_argument("--skip-verify", action="store_true",
                          help="skip the mandatory post-export Dice/agreement gate (dataflow/verify_export.py)")
@@ -113,11 +114,13 @@ def main() -> None:
         check_keys(checkpoint_path, LayerQuantEnetFINN(layer_weight_bits, layer_act_bits, **arch))
         return
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir = args.output_dir
+    finn_enet_prod_export.OUT_DIR = output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(0)
     dump_conv_order(
         LayerQuantEnetFINN(layer_weight_bits, layer_act_bits, **arch).eval(), args.in_channels,
-        OUT_DIR / f"{NAME_STEM}_conv_order.json",
+        output_dir / f"{NAME_STEM}_conv_order.json",
     )
 
     print(f"\n=== Building REAL-weight (fine-tuned 15ep, uniform INT8) bilinear-decoder S12_dense_512 -- "
@@ -138,7 +141,7 @@ def main() -> None:
     if not args.skip_verify:
         import verify_export  # noqa: E402
         print("\n=== Post-export verification gate (dataflow/verify_export.py) ===")
-        ref_npz = OUT_DIR / f"{NET_NAME_SHORT}_verify_ref.npz"
+        ref_npz = output_dir / f"{NET_NAME_SHORT}_verify_ref.npz"
         verify_export.build_reference(model, Path(args.preprocessed_dir), ref_npz, n_cases=args.n_cases,
                                       min_fg_dice=args.min_fg_dice, hw=HW)
         if not args.skip_export:

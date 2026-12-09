@@ -1,0 +1,70 @@
+diff --git a/docker/Dockerfile.finn b/docker/Dockerfile.finn
+index 7f8820198..e2c2bc73d 100644
+--- a/docker/Dockerfile.finn
++++ b/docker/Dockerfile.finn
+@@ -95,7 +95,15 @@ RUN pip install -r /tmp/requirements.txt
+ RUN rm /tmp/requirements.txt
+ 
+ # install PyTorch
+-RUN pip install torch==1.13.1 torchvision==0.14.1 torchaudio==0.13.1 --extra-index-url https://download.pytorch.org/whl/cu116
++RUN pip install \
++    --trusted-host pypi.org \
++    --trusted-host files.pythonhosted.org \
++    --trusted-host download.pytorch.org \
++    --trusted-host download-r2.pytorch.org \
++    torch==1.13.1 \
++    torchvision==0.14.1 \
++    torchaudio==0.13.1 \
++    --extra-index-url https://download.pytorch.org/whl/cu116
+ 
+ # extra Python package dependencies (for testing and interaction)
+ RUN pip install pygments==2.14.0
+diff --git a/src/finn/builder/build_dataflow_steps.py b/src/finn/builder/build_dataflow_steps.py
+index ecc1d28c5..2f0f04045 100644
+--- a/src/finn/builder/build_dataflow_steps.py
++++ b/src/finn/builder/build_dataflow_steps.py
+@@ -554,7 +554,13 @@ def step_set_fifo_depths(model: ModelWrapper, cfg: DataflowBuildConfig):
+             model = model.transform(HLSSynthIP())
+             model = model.transform(PrepareRTLSim())
+             model = model.transform(AnnotateCycles())
+-            period = model.analysis(dataflow_performance)["max_cycles"] + 10
++            # FIX (LightM-UNet project): the analytical max_cycles estimate
++            # (AnnotateCycles/get_exp_cycles) underestimates the real rtlsim
++            # warm-up latency for nodes with deep buffers (e.g. dilated-conv
++            # ConvolutionInputGenerator_rtl), causing DeriveCharacteristic's
++            # liveness_threshold=period check to falsely fire as a 'stuck'
++            # simulation. 5x safety margin avoids this false positive.
++            period = model.analysis(dataflow_performance)["max_cycles"] * 5 + 100
+             model = model.transform(DeriveCharacteristic(period))
+             model = model.transform(DeriveFIFOSizes())
+             model = model.transform(
+diff --git a/src/finn/custom_op/fpgadataflow/vectorvectoractivation.py b/src/finn/custom_op/fpgadataflow/vectorvectoractivation.py
+index d95c6eb7c..6c882ac83 100644
+--- a/src/finn/custom_op/fpgadataflow/vectorvectoractivation.py
++++ b/src/finn/custom_op/fpgadataflow/vectorvectoractivation.py
+@@ -58,6 +58,12 @@ class VVAU(HWCustomOp):
+             "Kernel": ("ints", True, []),  # [H, W]
+             "resType": ("s", False, "auto", {"auto", "lut", "dsp"}),
+             "ActVal": ("i", False, 0),
++            # FIX (LightM-UNet project): FINN's derive_characteristic_fxns()
++            # (used by auto_fifo_strategy="characterize") unconditionally reads
++            # numInputVectors on every fpgadataflow node, but VVAU never defined
++            # it (MVAU does, default [1]) -> AttributeError. Registering the same
++            # default here matches MVAU's semantics (single, non-batched stream).
++            "numInputVectors": ("ints", False, [1]),
+             # FINN DataTypes for inputs, weights, outputs
+             "inputDataType": ("s", True, ""),
+             "weightDataType": ("s", True, ""),
+diff --git a/src/finn/transformation/fpgadataflow/derive_characteristic.py b/src/finn/transformation/fpgadataflow/derive_characteristic.py
+index 4d3ac7dc6..bceae1f93 100644
+--- a/src/finn/transformation/fpgadataflow/derive_characteristic.py
++++ b/src/finn/transformation/fpgadataflow/derive_characteristic.py
+@@ -60,6 +60,8 @@ class DeriveCharacteristic(NodeLocalTransformation):
+     def applyNodeLocal(self, node):
+         op_type = node.op_type
+         if is_hls_node(node) or is_rtl_node(node):
++            # DIAGNOSTIC (LightM-UNet project): print before/after each node's
++            # characterization so we can identify which node hangs/deadlocks.
+             try:
+                 # lookup op_type in registry of CustomOps
+                 inst = registry.getCustomOp(node)
